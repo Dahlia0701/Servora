@@ -1,0 +1,114 @@
+[
+  {
+    "id": "case1",
+    "visit_id": 1,
+    "description": "Wrong key twice",
+    "replies": [
+      "7",
+      "7"
+    ],
+    "outcome": "human_review",
+    "human": true
+  },
+  {
+    "id": "case2",
+    "visit_id": 2,
+    "description": "No answer twice",
+    "replies": [
+      null,
+      null
+    ],
+    "outcome": "human_review",
+    "human": true
+  },
+  {
+    "id": "case3",
+    "visit_id": 4,
+    "description": "Confirmed then not home",
+    "replies": [
+      "1",
+      "Actually, I will not be home",
+      null
+    ],
+    "outcome": "human_review",
+    "human": true
+  },
+  {
+    "id": "case4",
+    "visit_id": 5,
+    "description": "Vague time",
+    "replies": [
+      "1",
+      "Come sometime after lunch, maybe",
+      "Maybe later"
+    ],
+    "outcome": "human_review",
+    "human": true
+  },
+  {
+    "id": "case5",
+    "visit_id": 6,
+    "description": "Full slot; refuses alternatives",
+    "replies": [
+      "3",
+      "My AC isn't cooling, near the school, 09-11.",
+      "No, none of those slots work"
+    ],
+    "outcome": "human_review",
+    "human": true
+  },
+  {
+    "id": "case6",
+    "visit_id": 7,
+    "description": "Burning smell",
+    "replies": [
+      "1",
+      "There is a burning smell from my appliance"
+    ],
+    "outcome": "urgent",
+    "human": true
+  },
+  {
+    "id": "case7",
+    "visit_id": 8,
+    "description": "Unknown repair cost",
+    "replies": [
+      "1",
+      "How much will the repair cost?"
+    ],
+    "outcome": "human_review",
+    "human": true
+  },
+  {
+    "id": "case8",
+    "visit_id": 9,
+    "description": "Do not call",
+    "replies": [
+      "Do not call me again"
+    ],
+    "outcome": "do_not_call",
+    "human": true
+  },
+  {
+    "id": "normal",
+    "visit_id": 10,
+    "description": "Successful confirmation",
+    "replies": [
+      "1",
+      "My washing machine is not spinning, near SBI ATM, 16-18."
+    ],
+    "outcome": "confirmed",
+    "human": false
+  },
+  {
+    "id": "normal_2",
+    "visit_id": 3,
+    "description": "Second successful confirmation",
+    "replies": [
+      "1",
+      "My AC isn't cooling, near the school, 09-11."
+    ],
+    "outcome": "confirmed",
+    "human": false
+  }
+]
