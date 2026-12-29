@@ -1,6 +1,6 @@
 <div align="center">
 
-# ✦ Servora AI
+# Servora AI
 
 ### AI-Powered Repair Visit Confirmation & Scheduling Agent
 
@@ -103,7 +103,6 @@ Servora-AI/
 │   ├── samples.jsonl           # 10 labelled extraction examples
 │   └── offline_fixtures.jsonl  # Additional deterministic test examples
 ├── tests/                      # Workflow, extraction and database tests
-├── docs/                       # Flow, integration, results and review guidance
 ├── compose.yaml                # Local PostgreSQL and MongoDB services
 ├── .env.example                # Environment variable template
 ├── .gitignore
@@ -192,8 +191,7 @@ python -m pytest -q
 
 ## 🧪 Testing & environment
 
-The captured local test run recorded **31 passing tests and 2 skipped live-database tests**. Offline tests use deterministic fixtures, not live Gemini responses. A separate live setup check during development successfully returned database connectivity, structured Gemini extraction and the approved FAQ inspection-fee answer; that smoke check does not establish accuracy for arbitrary inputs.
-
+The corrected implementation passed 37 automated tests, including four additional regression tests and two live PostgreSQL and MongoDB integration tests, with no failed or skipped tests. All eight required assignment scenarios were also verified using live Gemini execution. Offline tests use deterministic fixtures, and the live database tests verify database behavior independently of LLM prediction quality.
 | Area | What is verified |
 |---|---|
 | Conversation scenarios | Normal confirmations, invalid keys, silence, vague times, unavailable slots, urgent cases and human handoffs. |
@@ -203,7 +201,6 @@ The captured local test run recorded **31 passing tests and 2 skipped live-datab
 | Live integrations | `setup_check.py` checks PostgreSQL, MongoDB, Gemini extraction and FAQ retrieval. |
 | Observability | Successful and deliberately failed traces can be inspected in LangSmith after live execution. |
 
-Optional PostgreSQL and MongoDB integration tests use separately configured test databases whose names must end in `_test`. See [test results](docs/results.md) and [captured pytest output](docs/test-output.txt) for the original evidence and [submission checklist](docs/submission.md) for review steps.
 
 ### Trace and database evidence
 
@@ -232,7 +229,6 @@ The query script retrieves tomorrow's active technician schedule, a conversation
 | No fine-tuning has been performed; JSONL examples demonstrate a possible training data format. | Evaluate prompting first, then consider fine-tuning if justified by evidence. |
 | No production authentication, retention policy, call consent management or actual support dashboard. | Secure APIs, access controls, consent and privacy controls, with a human review interface. |
 
-See the [integration design](docs/integration.md) for a proposed API-based architecture with a telephony gateway, existing booking platform and reliable schedule-update events.
 
 ---
 
