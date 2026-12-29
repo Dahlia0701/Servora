@@ -1,0 +1,5 @@
+PostgreSQL: repair
+MongoDB: 1.0
+Gemini structured extraction: {"appliance":"washing machine","problem":"not spinning","landmark":"near SBI ATM","preferred_slot":"14-16","wants_cancel":false,"do_not_call":false,"urgent":false,"question":null,"unclear":false,"language":"en","not_home":false}
+RAG: Answer(found=True, answer='The mock technician inspection visit fee is INR 299. Parts and repair services are separate.', source_id='visit_fee')
+Check LangSmith project manually for these traces.

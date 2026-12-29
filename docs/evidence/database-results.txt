@@ -1,0 +1,148 @@
+PostgreSQL query: 
+SELECT s.technician_id, t.name AS technician, s.slot, s.visit_id,
+       c.name AS customer, s.status, v.status AS visit_status, s.reason
+FROM schedule s JOIN technicians t ON t.id=s.technician_id
+JOIN visits v ON v.id=s.visit_id JOIN customers c ON c.id=v.customer_id
+WHERE s.visit_date=%s AND s.status IN ('booked','tentative')
+ORDER BY s.technician_id, s.slot
+
+
+Tomorrow's active schedule:
+Technician 1 | 09-11 | visit 1 | Mock Customer 1 | booked / booked | Original booking
+Technician 1 | 11-13 | visit 101 | Mock Customer 11 | tentative / tentative | Waitlist priority; available slot reserved tentatively pending confirmation
+Technician 1 | 14-16 | visit 7 | Mock Customer 7 | booked / booked | Original booking
+Technician 1 | 16-18 | visit 10 | Mock Customer 10 | booked / confirmed | Customer confirmed existing slot
+Technician 2 | 09-11 | visit 2 | Mock Customer 2 | booked / booked | Original booking
+Technician 2 | 11-13 | visit 5 | Mock Customer 5 | booked / booked | Original booking
+Technician 2 | 14-16 | visit 8 | Mock Customer 8 | booked / booked | Original booking
+Technician 2 | 16-18 | visit 102 | Mock Customer 12 | tentative / tentative | Waitlist priority; available slot reserved tentatively pending confirmation
+Technician 3 | 09-11 | visit 3 | Mock Customer 3 | booked / confirmed | Customer confirmed existing slot
+Technician 3 | 11-13 | visit 6 | Mock Customer 6 | booked / booked | Original booking
+Technician 3 | 14-16 | visit 9 | Mock Customer 9 | booked / booked | Original booking
+Technician 3 | 16-18 | visit 103 | Mock Customer 13 | tentative / tentative | Waitlist priority; available slot reserved tentatively pending confirmation
+
+One saved transcript: {
+  "_id": "03799d8e22ad449d94d5d0f0b00dbb08:summary",
+  "run_id": "03799d8e22ad449d94d5d0f0b00dbb08",
+  "visit_id": 1,
+  "messages": [
+    {
+      "role": "agent",
+      "text": "Press 1 to confirm tomorrow\u2019s visit, 2 to cancel, 3 to reschedule."
+    },
+    {
+      "role": "customer",
+      "text": "7",
+      "type": "invalid_key"
+    },
+    {
+      "role": "agent",
+      "text": "Invalid key. Please select 1, 2 or 3."
+    },
+    {
+      "role": "agent",
+      "text": "Press 1 to confirm tomorrow\u2019s visit, 2 to cancel, 3 to reschedule."
+    },
+    {
+      "role": "customer",
+      "text": "7",
+      "type": "invalid_key"
+    },
+    {
+      "role": "agent",
+      "text": "Invalid key. Please select 1, 2 or 3."
+    }
+  ]
+}
+
+MongoDB query: decision_logs.find( {'needs_human': True, 'status': 'pending', 'kind': 'handoff'} )
+[
+  {
+    "_id": "03799d8e22ad449d94d5d0f0b00dbb08:handoff",
+    "run_id": "03799d8e22ad449d94d5d0f0b00dbb08",
+    "visit_id": 1,
+    "outcome": "human_review",
+    "reason": "No valid call response after two attempts; original booking retained",
+    "needs_human": true,
+    "human_choice": "defer",
+    "status": "pending",
+    "kind": "handoff"
+  },
+  {
+    "_id": "9031bf92afed4656a0ab5669a8db0467:handoff",
+    "run_id": "9031bf92afed4656a0ab5669a8db0467",
+    "visit_id": 2,
+    "outcome": "human_review",
+    "reason": "No valid call response after two attempts; original booking retained",
+    "needs_human": true,
+    "human_choice": "defer",
+    "status": "pending",
+    "kind": "handoff"
+  },
+  {
+    "_id": "27dd8bd426d04484b0e150a1e21409f0:handoff",
+    "run_id": "27dd8bd426d04484b0e150a1e21409f0",
+    "visit_id": 4,
+    "outcome": "human_review",
+    "reason": "No answer during detail collection; no further scheduling change",
+    "needs_human": true,
+    "human_choice": "defer",
+    "status": "pending",
+    "kind": "handoff"
+  },
+  {
+    "_id": "9567cef17515438f8d7266b83fa819ac:handoff",
+    "run_id": "9567cef17515438f8d7266b83fa819ac",
+    "visit_id": 5,
+    "outcome": "human_review",
+    "reason": "Preferred time remains unclear after clarification",
+    "needs_human": true,
+    "human_choice": "defer",
+    "status": "pending",
+    "kind": "handoff"
+  },
+  {
+    "_id": "c6c01ce5105a4856a5ff8bdb6dd61d13:handoff",
+    "run_id": "c6c01ce5105a4856a5ff8bdb6dd61d13",
+    "visit_id": 6,
+    "outcome": "human_review",
+    "reason": "Requested slot is full; alternative slots declined; original booking retained if active",
+    "needs_human": true,
+    "human_choice": "defer",
+    "status": "pending",
+    "kind": "handoff"
+  },
+  {
+    "_id": "1aa2f644eb0a43408ffd68e5961e7618:handoff",
+    "run_id": "1aa2f644eb0a43408ffd68e5961e7618",
+    "visit_id": 7,
+    "outcome": "urgent",
+    "reason": "Potential appliance hazard requires urgent human review",
+    "needs_human": true,
+    "human_choice": "defer",
+    "status": "pending",
+    "kind": "handoff"
+  },
+  {
+    "_id": "8473796cddb948179840bcbae16805a2:handoff",
+    "run_id": "8473796cddb948179840bcbae16805a2",
+    "visit_id": 8,
+    "outcome": "human_review",
+    "reason": "FAQ lacks a grounded answer; human support required",
+    "needs_human": true,
+    "human_choice": "defer",
+    "status": "pending",
+    "kind": "handoff"
+  },
+  {
+    "_id": "0ae72c25338f44ffadca56e67aef4c76:handoff",
+    "run_id": "0ae72c25338f44ffadca56e67aef4c76",
+    "visit_id": 9,
+    "outcome": "do_not_call",
+    "reason": "Customer opted out; future calls blocked and existing booking requires human review",
+    "needs_human": true,
+    "human_choice": "defer",
+    "status": "pending",
+    "kind": "handoff"
+  }
+]

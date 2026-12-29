@@ -1,0 +1,114 @@
+
+=== case1: Wrong key twice ===
+Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.
+Customer: 7
+Invalid key. Please select 1, 2 or 3.
+Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.
+Customer: 7
+Invalid key. Please select 1, 2 or 3.
+HUMAN HANDOFF: {'visit_id': 1, 'reason': 'No valid call response after two attempts; original booking retained', 'outcome': 'human_review', 'choices': ['acknowledge', 'defer']}
+Outcome: human_review | No valid call response after two attempts; original booking retained
+
+=== case2: No answer twice ===
+Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.
+Customer: [no answer]
+No answer recorded.
+Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.
+Customer: [no answer]
+No answer recorded.
+HUMAN HANDOFF: {'visit_id': 2, 'reason': 'No valid call response after two attempts; original booking retained', 'outcome': 'human_review', 'choices': ['acknowledge', 'defer']}
+Outcome: human_review | No valid call response after two attempts; original booking retained
+
+=== case3: Confirmed then not home ===
+Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.
+Customer: 1
+Thank you. We will confirm the details.
+Please tell us your appliance problem, nearby landmark and preferred time slot (09-11, 11-13, 14-16, 16-18). Hindi or English is fine.
+Customer: Actually, I will not be home
+Your original slot is released. Which new time works? 09-11, 11-13, 14-16 or 16-18?
+Customer: [no answer]
+HUMAN HANDOFF: {'visit_id': 4, 'reason': 'No answer during detail collection; no further scheduling change', 'outcome': 'human_review', 'choices': ['acknowledge', 'defer']}
+Outcome: human_review | No answer during detail collection; no further scheduling change
+
+=== case4: Vague time ===
+Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.
+Customer: 1
+Thank you. We will confirm the details.
+Please tell us your appliance problem, nearby landmark and preferred time slot (09-11, 11-13, 14-16, 16-18). Hindi or English is fine.
+Customer: Come sometime after lunch, maybe
+Please choose an exact slot: 09-11, 11-13, 14-16 or 16-18.
+Customer: Maybe later
+HUMAN HANDOFF: {'visit_id': 5, 'reason': 'Preferred time remains unclear after clarification', 'outcome': 'human_review', 'choices': ['acknowledge', 'defer']}
+Outcome: human_review | Preferred time remains unclear after clarification
+
+=== case5: Full slot; refuses alternatives ===
+Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.
+Customer: 3
+We can check alternative slots.
+Please tell us your appliance problem, nearby landmark and preferred time slot (09-11, 11-13, 14-16, 16-18). Hindi or English is fine.
+Customer: My AC isn't cooling, near the school, 09-11.
+Requested slot is full. Available: 11-13, 16-18. Please choose or decline.
+Customer: No, none of those slots work
+HUMAN HANDOFF: {'visit_id': 6, 'reason': 'Requested slot is full; alternative slots declined; original booking retained if active', 'outcome': 'human_review', 'choices': ['acknowledge', 'defer']}
+Outcome: human_review | Requested slot is full; alternative slots declined; original booking retained if active
+
+=== case6: Burning smell ===
+Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.
+Customer: 1
+Thank you. We will confirm the details.
+Please tell us your appliance problem, nearby landmark and preferred time slot (09-11, 11-13, 14-16, 16-18). Hindi or English is fine.
+Customer: There is a burning smell from my appliance
+This may be a safety concern. Stop using the appliance and seek qualified help.
+HUMAN HANDOFF: {'visit_id': 7, 'reason': 'Potential appliance hazard requires urgent human review', 'outcome': 'urgent', 'choices': ['acknowledge', 'defer']}
+Outcome: urgent | Potential appliance hazard requires urgent human review
+
+=== case7: Unknown repair cost ===
+Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.
+Customer: 1
+Thank you. We will confirm the details.
+Please tell us your appliance problem, nearby landmark and preferred time slot (09-11, 11-13, 14-16, 16-18). Hindi or English is fine.
+Customer: How much will the repair cost?
+I don't have that information in the FAQ. I will connect you to a human.
+HUMAN HANDOFF: {'visit_id': 8, 'reason': 'FAQ lacks a grounded answer; human support required', 'outcome': 'human_review', 'choices': ['acknowledge', 'defer']}
+Outcome: human_review | FAQ lacks a grounded answer; human support required
+
+=== case8: Do not call ===
+Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.
+Customer: Do not call me again
+We will not call you again.
+HUMAN HANDOFF: {'visit_id': 9, 'reason': 'Customer opted out; future calls blocked and existing booking requires human review', 'outcome': 'do_not_call', 'choices': ['acknowledge', 'defer']}
+Outcome: do_not_call | Customer opted out; future calls blocked and existing booking requires human review
+
+=== normal: Successful confirmation ===
+Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.
+Customer: 1
+Thank you. We will confirm the details.
+Please tell us your appliance problem, nearby landmark and preferred time slot (09-11, 11-13, 14-16, 16-18). Hindi or English is fine.
+Customer: My washing machine is not spinning, near SBI ATM, 16-18.
+Your visit is booked for 16-18.
+Outcome: confirmed | Customer details collected and slot 16-18 reserved
+
+=== normal_2: Second successful confirmation ===
+Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.
+Customer: 1
+Thank you. We will confirm the details.
+Please tell us your appliance problem, nearby landmark and preferred time slot (09-11, 11-13, 14-16, 16-18). Hindi or English is fine.
+Customer: My AC isn't cooling, near the school, 09-11.
+Your visit is booked for 09-11.
+Outcome: confirmed | Customer details collected and slot 09-11 reserved
+
+Waitlist assignments: [{'visit_id': 101, 'technician_id': 1, 'slot': '11-13', 'outcome': 'tentative', 'reason': 'Waitlist priority; available slot reserved tentatively pending confirmation', 'needs_human': False}, {'visit_id': 102, 'technician_id': 2, 'slot': '16-18', 'outcome': 'tentative', 'reason': 'Waitlist priority; available slot reserved tentatively pending confirmation', 'needs_human': False}, {'visit_id': 103, 'technician_id': 3, 'slot': '16-18', 'outcome': 'tentative', 'reason': 'Waitlist priority; available slot reserved tentatively pending confirmation', 'needs_human': False}]
+
+Tomorrow's active schedule:
+Technician 1 | 09-11 | visit 1 | Mock Customer 1 | booked / booked | Original booking
+Technician 1 | 11-13 | visit 101 | Mock Customer 11 | tentative / tentative | Waitlist priority; available slot reserved tentatively pending confirmation
+Technician 1 | 14-16 | visit 7 | Mock Customer 7 | booked / booked | Original booking
+Technician 1 | 16-18 | visit 10 | Mock Customer 10 | booked / confirmed | Customer confirmed existing slot
+Technician 2 | 09-11 | visit 2 | Mock Customer 2 | booked / booked | Original booking
+Technician 2 | 11-13 | visit 5 | Mock Customer 5 | booked / booked | Original booking
+Technician 2 | 14-16 | visit 8 | Mock Customer 8 | booked / booked | Original booking
+Technician 2 | 16-18 | visit 102 | Mock Customer 12 | tentative / tentative | Waitlist priority; available slot reserved tentatively pending confirmation
+Technician 3 | 09-11 | visit 3 | Mock Customer 3 | booked / confirmed | Customer confirmed existing slot
+Technician 3 | 11-13 | visit 6 | Mock Customer 6 | booked / booked | Original booking
+Technician 3 | 14-16 | visit 9 | Mock Customer 9 | booked / booked | Original booking
+Technician 3 | 16-18 | visit 103 | Mock Customer 13 | tentative / tentative | Waitlist priority; available slot reserved tentatively pending confirmation

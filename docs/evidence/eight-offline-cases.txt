@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- /Users/shruti_thakur/Downloads/RepairVoice-AI/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/shruti_thakur/Downloads/RepairVoice-AI
+configfile: pytest.ini
+plugins: anyio-4.16.0, langsmith-0.18.3
+collecting ... collected 10 items / 2 deselected / 8 selected
+
+tests/test_cases.py::test_assignment_cases[case1] PASSED                 [ 12%]
+tests/test_cases.py::test_assignment_cases[case2] PASSED                 [ 25%]
+tests/test_cases.py::test_assignment_cases[case3] PASSED                 [ 37%]
+tests/test_cases.py::test_assignment_cases[case4] PASSED                 [ 50%]
+tests/test_cases.py::test_assignment_cases[case5] PASSED                 [ 62%]
+tests/test_cases.py::test_assignment_cases[case6] PASSED                 [ 75%]
+tests/test_cases.py::test_assignment_cases[case7] PASSED                 [ 87%]
+tests/test_cases.py::test_assignment_cases[case8] PASSED                 [100%]
+
+======================= 8 passed, 2 deselected in 0.33s ========================

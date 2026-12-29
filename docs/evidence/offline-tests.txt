@@ -1,0 +1,46 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- /Users/shruti_thakur/Downloads/RepairVoice-AI/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/shruti_thakur/Downloads/RepairVoice-AI
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, langsmith-0.18.3
+collecting ... collected 37 items / 2 deselected / 35 selected
+
+tests/test_case5_regression.py::test_declining_alternative_cannot_release_booking[bad_flags0] PASSED [  2%]
+tests/test_case5_regression.py::test_declining_alternative_cannot_release_booking[bad_flags1] PASSED [  5%]
+tests/test_case5_regression.py::test_declining_alternative_cannot_release_booking[bad_flags2] PASSED [  8%]
+tests/test_case5_regression.py::test_llm_unavailability_flag_without_evidence_cannot_release_booking PASSED [ 11%]
+tests/test_cases.py::test_assignment_cases[case1] PASSED                 [ 14%]
+tests/test_cases.py::test_assignment_cases[case2] PASSED                 [ 17%]
+tests/test_cases.py::test_assignment_cases[case3] PASSED                 [ 20%]
+tests/test_cases.py::test_assignment_cases[case4] PASSED                 [ 22%]
+tests/test_cases.py::test_assignment_cases[case5] PASSED                 [ 25%]
+tests/test_cases.py::test_assignment_cases[case6] PASSED                 [ 28%]
+tests/test_cases.py::test_assignment_cases[case7] PASSED                 [ 31%]
+tests/test_cases.py::test_assignment_cases[case8] PASSED                 [ 34%]
+tests/test_cases.py::test_assignment_cases[normal] PASSED                [ 37%]
+tests/test_cases.py::test_assignment_cases[normal_2] PASSED              [ 40%]
+tests/test_cases.py::test_cancel_releases_and_waitlist_fills PASSED      [ 42%]
+tests/test_cases.py::test_reschedule_success PASSED                      [ 45%]
+tests/test_cases.py::test_known_faq_then_confirm PASSED                  [ 48%]
+tests/test_cases.py::test_fault_injection_handoff PASSED                 [ 51%]
+tests/test_cases.py::test_interrupt_resumes_without_duplicate_writes PASSED [ 54%]
+tests/test_cases.py::test_all_cases_then_final_schedule PASSED           [ 57%]
+tests/test_cases.py::test_not_home_accepts_new_slot PASSED               [ 60%]
+tests/test_cases.py::test_full_slot_then_accept_alternative PASSED       [ 62%]
+tests/test_database.py::test_seed_counts PASSED                          [ 65%]
+tests/test_database.py::test_duplicate_slot_constraint PASSED            [ 68%]
+tests/test_database.py::test_failed_reschedule_keeps_original PASSED     [ 71%]
+tests/test_database.py::test_waitlist_priority_and_optout PASSED         [ 74%]
+tests/test_database.py::test_response_idempotence PASSED                 [ 77%]
+tests/test_extraction.py::test_ten_samples_are_valid PASSED              [ 80%]
+tests/test_extraction.py::test_safety_guard_even_when_model_fails[burning smell] PASSED [ 82%]
+tests/test_extraction.py::test_safety_guard_even_when_model_fails[\u0927\u0941\u0906\u0901] PASSED [ 85%]
+tests/test_extraction.py::test_safety_guard_even_when_model_fails[gas leak] PASSED [ 88%]
+tests/test_extraction.py::test_safety_guard_even_when_model_fails[jalne ki smell] PASSED [ 91%]
+tests/test_extraction.py::test_vague_slot_not_guessed PASSED             [ 94%]
+tests/test_extraction.py::test_fault_raises_at_traced_boundary PASSED    [ 97%]
+tests/test_extraction.py::test_faq_refuses_unknown PASSED                [100%]
+
+======================= 35 passed, 2 deselected in 0.64s =======================

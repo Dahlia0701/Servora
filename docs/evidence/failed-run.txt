@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/Users/shruti_thakur/Downloads/RepairVoice-AI/main.py", line 111, in <module>
+    main()
+  File "/Users/shruti_thakur/Downloads/RepairVoice-AI/main.py", line 63, in main
+    extract_attempt(None,"deliberately invalid test output",True)
+  File "/Users/shruti_thakur/Downloads/RepairVoice-AI/extract.py", line 58, in extract_attempt
+    return CustomerDetails.model_validate({"preferred_slot": "impossible"})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/shruti_thakur/Downloads/RepairVoice-AI/.venv/lib/python3.11/site-packages/pydantic/main.py", line 732, in model_validate
+    return cls.__pydantic_validator__.validate_python(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for CustomerDetails
+preferred_slot
+  Input should be '09-11', '11-13', '14-16' or '16-18' [type=literal_error, input_value='impossible', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/literal_error

@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- /Users/shruti_thakur/Downloads/RepairVoice-AI/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/shruti_thakur/Downloads/RepairVoice-AI
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, langsmith-0.18.3
+collecting ... collected 37 items / 35 deselected / 2 selected
+
+tests/test_live.py::test_live_graph_and_databases PASSED                 [ 50%]
+tests/test_live.py::test_live_uniqueness_and_rollback PASSED             [100%]
+
+======================= 2 passed, 35 deselected in 0.75s =======================

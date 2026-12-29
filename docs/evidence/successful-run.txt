@@ -1,0 +1,21 @@
+
+=== normal: Successful confirmation ===
+Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.
+Customer: 1
+Thank you. We will confirm the details.
+Please tell us your appliance problem, nearby landmark and preferred time slot (09-11, 11-13, 14-16, 16-18). Hindi or English is fine.
+Customer: My washing machine is not spinning, near SBI ATM, 16-18.
+Your visit is booked for 16-18.
+Outcome: confirmed | Customer details collected and slot 16-18 reserved
+
+Tomorrow's active schedule:
+Technician 1 | 09-11 | visit 1 | Mock Customer 1 | booked / booked | Original booking
+Technician 1 | 11-13 | visit 4 | Mock Customer 4 | booked / booked | Original booking
+Technician 1 | 14-16 | visit 7 | Mock Customer 7 | booked / booked | Original booking
+Technician 1 | 16-18 | visit 10 | Mock Customer 10 | booked / confirmed | Customer confirmed existing slot
+Technician 2 | 09-11 | visit 2 | Mock Customer 2 | booked / booked | Original booking
+Technician 2 | 11-13 | visit 5 | Mock Customer 5 | booked / booked | Original booking
+Technician 2 | 14-16 | visit 8 | Mock Customer 8 | booked / booked | Original booking
+Technician 3 | 09-11 | visit 3 | Mock Customer 3 | booked / booked | Original booking
+Technician 3 | 11-13 | visit 6 | Mock Customer 6 | booked / booked | Original booking
+Technician 3 | 14-16 | visit 9 | Mock Customer 9 | booked / booked | Original booking
