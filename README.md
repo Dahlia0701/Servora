@@ -214,6 +214,21 @@ The failed-trace command intentionally raises a validation error to demonstrate 
 
 The query script retrieves tomorrow's active technician schedule, a conversation transcript and pending human handoffs.
 
+
+## 🔍 LangSmith Traces
+
+LangSmith is used to monitor workflow execution,
+inspect LLM responses and debug errors.
+
+| Trace | Description | Link |
+|---|---|---|
+| Successful execution | Demonstrates successful customer confirmation and booking workflow. | [View Trace](https://aws.smith.langchain.com/o/b08cd698-eacd-4115-b06a-2a1529e5ff8a/a/repair-voice-agent/projects/p/cd388c52-e885-44bc-a069-dcb418a5773c?peek=01a2c19a-2b86-76cf-8994-2f80e46649dd&peeked_trace=01a2c19a-2b86-76cf-8994-2f80e46649dd&start_time=2026-12-29T11%3A40%3A36.10296Z&peek_project=cd388c52-e885-44bc-a069-dcb418a5773c&peekedConversationId=10%3A2a7ca643c45f4a29bff007bc139e1f8f&trace_id=01a2c19a-2b86-76cf-8994-2f80e46649dd&run_id=01a2c19a-2b86-76cf-8994-2f80e46649dd) |
+| Failed execution | Demonstrates an intentionally triggered Pydantic validation error for debugging. | [View Trace](https://aws.smith.langchain.com/o/b08cd698-eacd-4115-b06a-2a1529e5ff8a/a/repair-voice-agent/projects/p/cd388c52-e885-44bc-a069-dcb418a5773c?start_time=2026-12-29T11%3A42%3A19.70759Z&peek_project=cd388c52-e885-44bc-a069-dcb418a5773c&peek=01a2c19b-c03b-757a-884d-417c5cfa28a9&peeked_trace=01a2c19b-c03b-757a-884d-417c5cfa28a9) |
+
+The failed trace was intentionally generated to
+demonstrate error observability.
+
+
 <a id="limitations"></a>
 
 ## 🔭 Limitations & future scope
