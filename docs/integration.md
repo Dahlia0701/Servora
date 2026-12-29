@@ -14,7 +14,7 @@ flowchart TD
     D -->|Check and update bookings| E[(PostgreSQL)]
     D -->|Save conversations and decisions| F[(MongoDB)]
     D -->|Unclear or urgent cases| G[Human support]
-    G -->|Review and resume| 
+    G -->|Review and resume| B
 ```
 
 A telephony provider such as Twilio or Exotel could handle real calls. Customer speech is converted to text and passed to the existing Calling, Detail and Decision agents. The agent's response is converted back into speech. LangChain, Gemini, RAG and LangSmith can continue to work with the existing workflow.
